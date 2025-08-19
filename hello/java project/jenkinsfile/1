@@ -1,0 +1,14 @@
+pipeline {
+    agent any
+    stages {
+        stage('Git Checkout') {
+            steps { checkout scm }
+        }
+        stage('Compile Java') {
+            steps { sh 'javac Hello.java' }
+        }
+        stage('Run Java Program') {
+            steps { sh 'java Hello' }
+        }
+    }
+}
